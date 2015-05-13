@@ -8,8 +8,8 @@ Web-Server
 - php5 (5.5 or later)
   - php5-gmp
   - php5-curl
+  - php5-gd
   - php5-apcu (optional)
-  - php5-gd (optional)
   - php5-mysql (depends)
 
 Database-Server
