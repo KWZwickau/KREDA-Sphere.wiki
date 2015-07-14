@@ -10,6 +10,47 @@ Contains all Event related tools
 	* File
 	* Directory
 
+Example:
+
+```php
+<?php
+namespace KREDA\Sphere\Application\ExampleApplication;
+
+class ExampleApplication extends ExampleModule
+{
+    /** @var Configuration $Config */
+    private static $Configuration = null;
+
+    /**
+     * @param Configuration $Configuration
+     */
+    public static function registerApplication( Configuration $Configuration )
+    {
+
+        self::setupApplicationAccess( 'ExampleApplication' );
+        self::$Configuration = $Configuration;
+    }
+
+    /**
+     * @return Observer
+     */
+    public static function observerDestroyExampleEntity()
+    {
+
+        return Observer::initWire( new Plug( __CLASS__, __FUNCTION__ ) );
+    }
+
+    /**
+     * @return Service\ExampleService
+     */
+    public static function serviceExampleService()
+    {
+
+        return Service\ExampleService::getApi();
+    }
+}
+```
+
 ### Service
 
 - Contains all Database related tools
@@ -52,6 +93,28 @@ Contains all Action/Routing related tools
 
 1. Structure
 	* File
+
+Example:
+
+```php
+namespace KREDA\Sphere\Application\ExampleApplication\Module;
+
+class ExampleModule extends AbstractApplication
+{
+    /** @var Configuration $Config */
+    private static $Configuration = null;
+
+    public static function registerApplication( Configuration $Configuration )
+    {
+        self::$Configuration = $Configuration;
+    }
+
+    protected static function setupApplicationNavigation()
+    {
+
+    }
+}
+```
 
 ### Frontend
 
